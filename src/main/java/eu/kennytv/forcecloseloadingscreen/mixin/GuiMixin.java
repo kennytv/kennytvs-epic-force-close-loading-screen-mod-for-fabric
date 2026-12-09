@@ -35,13 +35,13 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 @Mixin(Gui.class)
 public abstract class GuiMixin {
 
-    @ModifyVariable(at = @At("HEAD"), method = "setScreen", argsOnly = true, name = "screen")
-    public Screen setScreen(final Screen screen) {
-        if (screen instanceof ServerReconfigScreen reconfigScreen) {
+    @ModifyVariable(at = @At("HEAD"), method = "setScreen", argsOnly = true, name = "newScreen")
+    public Screen setScreen(final Screen newScreen) {
+        if (newScreen instanceof ServerReconfigScreen reconfigScreen) {
             return new ReconfigBridgeScreen(reconfigScreen.connection);
-        } else if (screen instanceof TitleScreen) {
+        } else if (newScreen instanceof TitleScreen) {
             return new TitleBridgeScreen();
         }
-        return screen;
+        return newScreen;
     }
 }
