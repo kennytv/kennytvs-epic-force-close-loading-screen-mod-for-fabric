@@ -46,7 +46,7 @@ public abstract class LoadingOverlayMixin {
     private long fadeOutStart;
 
     @Inject(at = @At("TAIL"), method = "extractRenderState")
-    public void extractRenderState(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a, final CallbackInfo ci) {
+    public void extractRenderState(final GuiGraphicsExtractor graphics, CallbackInfo ci) {
         if (this.fadeOutStart != -1) {
             this.minecraft.gui.setOverlay(null);
         }

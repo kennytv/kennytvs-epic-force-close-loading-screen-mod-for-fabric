@@ -34,7 +34,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class LevelLoadingScreenMixin {
 
     @Inject(at = @At("HEAD"), method = "extractRenderState", cancellable = true)
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, final CallbackInfo ci) {
+    public void extractRenderState(final GuiGraphicsExtractor graphics, CallbackInfo ci) {
         if (!CapturedFrame.initialJoin) {
             ci.cancel();
         }
